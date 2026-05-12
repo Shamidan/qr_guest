@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статус заказа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-btn" onclick="goBack()">← Назад</button>
+            <h1>📦 Заказ #<span id="orderId"></span></h1>
+        </div>
+
+        <div class="order-status-card">
+            <div class="status-container">
+                <div class="status-step" data-status="created">
+                    <div class="status-icon">📝</div>
+                    <div class="status-label">Создан</div>
+                </div>
+                <div class="status-line"></div>
+                <div class="status-step" data-status="await">
+                    <div class="status-icon">⏳</div>
+                    <div class="status-label">Принят</div>
+                </div>
+                <div class="status-line"></div>
+                <div class="status-step" data-status="in_progress">
+                    <div class="status-icon">🔧</div>
+                    <div class="status-label">Выполняется</div>
+                </div>
+                <div class="status-line"></div>
+                <div class="status-step" data-status="completed">
+                    <div class="status-icon">✅</div>
+                    <div class="status-label">Готов</div>
+                </div>
+            </div>
+
+            <div class="order-details">
+                <h3>Детали заказа</h3>
+                <div id="orderDetails"></div>
+            </div>
+
+            <div class="order-actions">
+                <button id="cancelOrderBtn" class="cancel-btn" onclick="cancelOrder()" style="display: none;">❌ Отменить заказ</button>
+                <button onclick="goToRoom()" class="back-to-room-btn">🍕 Заказать ещё</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

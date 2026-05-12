@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отель - Вход в номер</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🏨 Добро пожаловать в отель</h1>
+            <p>Отсканируйте QR-код на двери вашего номера или введите код вручную</p>
+
+            <div class="qr-input">
+                <input type="text" id="qrCode" placeholder="Введите QR-код (например: qr_101)" autocomplete="off">
+                <button onclick="enterRoom()">Войти в номер</button>
+            </div>
+
+            <div class="examples">
+                <p>Тестовые коды:</p>
+                <div class="example-codes">
+                    <span onclick="setQr('qr_101')">qr_101</span>
+                    <span onclick="setQr('qr_102')">qr_102</span>
+                    <span onclick="setQr('qr_103')">qr_103</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setQr(code) {
+            document.getElementById('qrCode').value = code;
+        }
+
+        async function enterRoom() {
+            const qrCode = document.getElementById('qrCode').value.trim();
+
+            if (!qrCode) {
+                alert('Введите QR-код');
+                return;
+            }
+
+            try {
+                const response = await fetch(`http://localhost:8000/room/by-qr/${qrCode}`);
+
+                if (!response.ok) {
+                    throw new Error('Комната не найдена');
+                }
+
+                const room = await response.json();
+
+                // Сохраняем информацию о комнате
+                localStorage.setItem('roomId', room.room_id);
+                localStorage.setItem('qrCode', qrCode);
+
+                // Переходим на страницу комнаты
+                window.location.href = 'room.html';
+
+            } catch (error) {
+                alert('Ошибка: ' + error.message);
+            }
+        }
+
+        // Enter по нажатию
+        document.getElementById('qrCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                enterRoom();
+            }
+        });
+    </script>
+</body>
+</html>

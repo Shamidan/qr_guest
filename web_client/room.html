@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Номер - Заказ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 Номер <span id="roomNumber"></span></h1>
+            <button class="logout-btn" onclick="logout()">🚪 Выйти</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('bar')">🍺 Бар</button>
+            <button class="tab-btn" onclick="showTab('services')">💆 Услуги</button>
+            <button class="tab-btn" onclick="showTab('cart')">🛒 Корзина (<span id="cartCount">0</span>)</button>
+            <button class="tab-btn" onclick="showTab('orders')">📋 Мои заказы</button>
+        </div>
+
+        <!-- Вкладка Бар -->
+        <div id="barTab" class="tab-content active">
+            <h2>Меню бара</h2>
+            <div id="barMenu" class="items-grid"></div>
+        </div>
+
+        <!-- Вкладка Услуги -->
+        <div id="servicesTab" class="tab-content">
+            <h2>Услуги</h2>
+            <div id="servicesMenu" class="items-grid"></div>
+        </div>
+
+        <!-- Вкладка Корзина -->
+        <div id="cartTab" class="tab-content">
+            <h2>Корзина</h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total">
+                <strong>Итого: <span id="cartTotal">0</span> ₽</strong>
+            </div>
+            <button id="checkoutBtn" class="checkout-btn" onclick="createOrder()">✅ Подтвердить заказ</button>
+        </div>
+
+        <!-- Вкладка Мои заказы -->
+        <div id="ordersTab" class="tab-content">
+            <div class="orders-filter">
+                <button class="filter-btn active" onclick="loadOrders('all')">📋 Все заказы</button>
+                <button class="filter-btn" onclick="loadOrders('active')">🟢 Активные</button>
+                <button class="filter-btn" onclick="loadOrders('completed')">✅ Завершённые</button>
+            </div>
+            <div id="ordersList" class="orders-list"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
